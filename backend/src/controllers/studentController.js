@@ -1,0 +1,67 @@
+import { Coins } from "lucide-react";
+import { students, generateID } from "../data/studentData.js";
+
+export function getStudents(req, res){
+    const {course} = req.query;
+
+    if(course){
+        const filtered = stundets.find((s) => s.course.toLowerCase());
+        return res.json(filtered)
+    }
+    return res.json(students)
+}
+
+export function getStudentsById(req, res){
+    const id = Number(req.params.id );
+    const student =students.find((s)=> s.id===id);
+
+    if(!student){
+        return res.status(404).json({message:"student not found"});
+    }
+
+    res.json(students)
+
+}
+
+export function createStudent(req, res){
+    const {name,course}=req.body;
+    if(!name || !course){
+        return res.status(400).json({message:"bad req"})
+    }
+
+    const newStudent={id:generateID(),name,course};
+    students.push(newStudent);
+
+    res.status(201).json({message:" added student"});
+}
+
+export function updateStudent(req, res){
+    const id=Number(req.params.id);
+    const {name,course}=req.body;
+
+    const student= students.find((s)=>s.id===id);
+
+    if(!student){
+        return res.status(404).json({message:"not found"});
+    }   
+    if(!name || !course){
+        return res.status(400).json({message:"invalid entirers"});
+    }
+    student.name=name;
+    student.course=course;
+
+    res.json(student);
+}
+
+export function deleteStudent(req, res){
+        const id=Number(req.params.id);
+        const index=students.findIndex((s)=>s.id===id);
+
+    if(index===1){
+    return res.status(404).json({message:"student not found"});
+
+}
+const removed=students.splice(index,1)[0];
+res.json({message:"Student DELTED",student:removed});
+
+}

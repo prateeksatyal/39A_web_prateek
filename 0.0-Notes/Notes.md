@@ -17,3 +17,13 @@
 node -e "console.log(required('crypto').randomBytes(32).toString('hex'))"
 
 a681c105ecafb1453082017d95aadf486c622d3566ab07042a823ae5f84aa5ce
+
+# REACT 
+npm create vite@latest frontend -- --templet react
+cd frontend
+npm install 
+
+# tailwind
+npm install
+npm install tailwindcss @tailwindcss/vite
+npm install react-router-dom

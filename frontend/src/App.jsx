@@ -1,69 +1,52 @@
-// // import { BrowserRouter, Routes, Route } from "react-router-dom";
-// import{Routes,Route} from "react-router-dom"; 
-// import Layout from "./components/layout/Layout";
 // import Home from "./pages/Home";
-// import NotFound from "./pages/NotFound";
-// import HowItWorks from "./pages/HowItWorks";
-// import Contact from "./pages/Contact";
-
-
-// export default function App() {
-//   return (
-//     // <BrowserRouter>
-//       <Routes>
-//         <Route element={<Layout />}>
-//           <Route path="/" element={<Home />} />
-//           <Route path="*" element={<NotFound />} />
-//           <Route path="/how-it-works" element={<HowItWorks />} />
-//           <Route path="/contact" element={<Contact />} />
-//         </Route>
-//       </Routes>
-//     // </BrowserRouter>
-//   );
-// }
-import Home from "./pages/Home";
-import {Routes , Route} from "react-router-dom";
+import { lazy,Suspense } from "react";
+import { Routes, Route } from "react-router-dom";
 import Layout from "./components/layout/Layout";
 import NotFound from "./pages/NotFound";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 //Here now we use routing properly.
 //uing Routes and Route from "react-router-dom"
-import {useEffect} from "react";
+import { useEffect } from "react";
 import { api } from "./api/client";
-import ProtectedRoute from "./routes/protectedRoute";
-import Dashboard from "./pages/Dashboard";
+import ProtectedRoute from "./routes/ProtectedRoute";
 import GuestRoute from "./routes/GuestRoute";
-import Students from "./pages/Students";
-import AdminUser from "./pages/AdminUsers";
 import RoleRoute from "./routes/RoleRoute";
-
-
+const Profile = lazy(()=> import("./pages/Profile"))
+const Dashboard = lazy(()=> import("./pages/Dashboard"))
+const AdminUsers = lazy(()=> import("./pages/AdminUsers"))
+const Students = lazy(()=> import("./pages/Students"))
+const Home = lazy(()=> import("./pages/Home"))
 
 export default function App() {
-  useEffect(()=>{
+  useEffect(() => {
     api("/health").then(console.log).catch(console.error);
-  },[]);
-  return(
-    <Routes>
-      <Route element={<Layout/>}>
+  }, []);
 
-        <Route path = "/" element = {<Home/>}/>
-        <Route element={<GuestRoute/>}>
-          <Route path = "/login" element = {<Login/>}/>
-          <Route path = "/register" element = {<Register/>}/>
+  return (
+    <Suspense fallback={<p className="p-10 text-center text-slate-600">Loading Page...</p>}>
+    <Routes>
+      <Route element={<Layout />}>
+        {/* Yo jun path xa naam Home vako yo sable herna pauxa so yesma kunaii kisim ko protection chahidaina */}
+        <Route path="/" element={<Home />} />
+        {/* Login ra register guest haru ko lagi ho athawa possible users ko lagi, athawa yesto user jasko token invalid vako xa */}
+        <Route element={<GuestRoute />}>
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
         </Route>
-        <Route element={<ProtectedRoute/>}>
-          <Route path = "/dashboard" element = {<Dashboard/>}/>
-          <Route path = "/students" element = {<Students/>}/>
-          
-          <Route element={<RoleRoute roles={["admin"]}/>}>
-            <Route path = "/admin/users" element = {<AdminUser/>}/>
-            
+
+        <Route element={<ProtectedRoute />}>
+          <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/students" element={<Students />} />
+          <Route path="/profile" element={<Profile />} />
+          <Route element={<RoleRoute roles={["admin"]} />}>
+            <Route path="/admin/users" element={<AdminUsers />} />
           </Route>
         </Route>
-        <Route path = "*" element = {<NotFound/>}/>
+
+        <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
+    </Suspense>
   );
 }

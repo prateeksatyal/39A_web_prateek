@@ -11,7 +11,7 @@ import { UPLOAD_ROOT } from "./src/config/path.js";
 import profileRoutes from "./src/routes/profileRoutes.js";
 import cors from "cors";
 import { protect } from "./src/middleware/authMiddleware.js";
-
+import courseRoutes from "./src/routes/courseRoutes.js";
 
 // 1. Initialize Express
 const app = express();
@@ -43,7 +43,7 @@ app.get("/api/health", (req, res) => {
 app.use("/api/students", protect, studentRoutes);
 app.use("/api/auth", authRoutes);
 app.use("api/profile", protect, profileRoutes);
-
+app.use("/api/courses", courseRoutes);
 // 5. ABOUT
 app.get("/api/about", (req, res) => {
     res.json({

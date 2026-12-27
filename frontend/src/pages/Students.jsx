@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import Container from "../components/layout/Container";
 import Alert from "../components/ui/Alert";
-import Button from "../components/ui/button";
+import Button from "../components/ui/Button";
 import Input from "../components/ui/Input";
 import StudentCard from "../components/students/StudentCard";
 import StudentForm from "../components/students/StudentForm";
@@ -13,12 +13,14 @@ import {
   getStudents,
   updateStudent,
 } from "../api/students";
+import { useToast } from "../hooks/useToast";
 export default function Students() {
   const {isAdmin} = useAuth();
   const [students, setStudents] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const [notice, setNotice] = useState("");
+  // const [notice, setNotice] = useState("");
+  const toast =useToast();
   const [search, setSearch] = useState("");
   const [editing, setEditing] = useState(null);
   const debouncedSearch = useDebounce(search);
@@ -41,29 +43,32 @@ export default function Students() {
     };
   }, [debouncedSearch]);
   function openForm(student = {}) {
-    setNotice("");
+    // setNotice("");
     setEditing(student);
   }
   async function handleCreate(data) {
     const created = await createStudent(data);
     setStudents([...students, created]);
     setEditing(null);
-    setNotice("Student added");
+    // setNotice("Student added");
+    toast("Student added");
   }
   async function handleUpdate(data) {
     const updated = await updateStudent(editing.id, data);
     setStudents(students.map((s) => (s.id === updated.id ? updated : s)));
     setEditing(null);
-    setNotice("Student updated");
+    // setNotice("Student updated");
+    toast("Student updated");
   }
   async function handleDelete(student) {
-    setNotice("");
+    // setNotice("");
     try {
       await deleteStudent(student.id);
       setStudents(students.filter((s) => s.id !== student.id));
-      setNotice("Student deleted");
+      // setNotice("Student deleted");
+      toast("Student deleted");
     } catch (err) {
-      setError(err.message);
+      toast(err.message,"error");
     }
   }
   const isEditingExisting = editing && editing.id;
@@ -86,7 +91,7 @@ sm:justify-between"
         )}
       </div>s
       <div className="mt-6 flex flex-col gap-4">
-        <Alert type="success">{notice}</Alert>
+        {/* <Alert type="success">{notice}</Alert> */}
         <Alert>{error}</Alert>
         {editing && (
           <StudentForm

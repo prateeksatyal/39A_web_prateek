@@ -25,22 +25,44 @@ export function validateRegister({ name, email, password, confirmPassword }) {
     errors.password = "Password must be at least 8 characters";
   } else if (password.length > 72) {
     errors.password = "Password must be at most 72 characters";
-  }
-  if (confirmPassword !== password) {
-    errors.confirmPassword = "Passwords do not match";
+    if (confirmPassword !== password) {
+      errors.confirmPassword = "Passwords do not match";
+    }
   }
   return errors;
 }
 
 export function validateStudent({name, course}){
-  const errors={};
-  
+  const errors ={};
+
   if(name.trim().length<2){
-    errors.name="Name must be at least 2 characters";
-}
-  if (course.trim().length<2){
-    errors.course="Course must be at least 2 characters";
+    errors.name = "Name must be atleats 2 characters";
+  }
+
+  if(course.trim().length<2){
+    errors.course="Course must be atleast 2 charasters long";
   }
 
   return errors;
+}
+
+export function validateCourse({code, title, credits}){
+  const errors = {}
+
+  if(code.trim().length<2 || code.trim().length>20){
+    errors.code="Course must be 2 to 20 characters";
+  } 
+
+  if(title.trim().length<2 ){
+    errors.code="Tile must be more than 2 characters";
+  } 
+
+  const number = Number(credits);
+
+  if(credits === ""|| !Number.isInteger(number) || number<1 || number>6){
+    errors.code="Credits must be a value whole number from 1 to 6";
+  } 
+
+  return errors
+
 }

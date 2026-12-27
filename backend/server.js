@@ -43,7 +43,7 @@ app.get("/api/health", (req, res) => {
 app.use("/api/students", protect, studentRoutes);
 app.use("/api/auth", authRoutes);
 app.use("api/profile", protect, profileRoutes);
-app.use("/api/courses", courseRoutes);
+app.use("/api/courses", protect, courseRoutes);
 // 5. ABOUT
 app.get("/api/about", (req, res) => {
     res.json({

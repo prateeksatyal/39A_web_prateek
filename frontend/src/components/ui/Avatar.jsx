@@ -27,11 +27,10 @@ export default function Avatar({ user, size = "md" }) {
     );
   }
   return (
-    <div>
+    <div
       aria-label={`${user.name} profile picture`}
-      className=
-      {`flex shrink-0 items-center justify-center rounded-full bg-brand-100
-font-bold text-brand-700 ${sizes[size]}`}
+      className={`flex shrink-0 items-center justify-center rounded-full bg-brand-100 font-bold text-brand-700 ${sizes[size]}`}
+    >
       {initials}
     </div>
   );
